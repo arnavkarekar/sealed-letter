@@ -2,149 +2,248 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#41301f" />
     <title>A Letter For You</title>
+    <meta
+      name="description"
+      content="A sealed letter, an invitation, and a countdown to Wednesday the second of December."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Special+Elite&family=Pinyon+Script&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Pinyon+Script&family=Special+Elite&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="desk" aria-hidden="true"></div>
+    <div class="lamp" aria-hidden="true"></div>
     <div class="vignette" aria-hidden="true"></div>
+    <span class="nib" id="nib" aria-hidden="true">
+      <svg viewBox="0 0 40 52" focusable="false">
+        <path d="M20 2 C26 16 31 26 31 33 L20 40 L9 33 C9 26 14 16 20 2 Z" fill="#d8c49a" />
+        <path d="M20 2 C26 16 31 26 31 33 L20 40 Z" fill="#b39f78" />
+        <path d="M20 40 L20 47" stroke="#f3e2c2" stroke-width="2" />
+        <circle cx="20" cy="49.5" r="2.6" fill="#2a3a6b" />
+      </svg>
+    </span>
 
-    <section id="scene" class="stage scene">
-      <p class="invite-hint" id="invite-hint">A letter awaits you</p>
+    <main class="stage">
+      <!-- ══════════ 1 · THE SEALED ENVELOPE ══════════ -->
+      <section class="screen screen--sealed is-active" id="screen-sealed" aria-labelledby="hint">
+        <h1 class="hint" id="hint">A letter awaits thee</h1>
 
-      <div class="envelope-wrap" id="envelope-wrap">
-        <div
-          id="envelope"
-          class="envelope"
-          role="button"
-          tabindex="0"
-          aria-label="Open the sealed letter"
-        >
-          <div class="env-back" aria-hidden="true"></div>
+        <div class="env-wrap">
+          <div class="envelope" id="envelope">
+            <div class="env-back" aria-hidden="true"></div>
 
-          <!-- Clips the letter so it can't poke out the bottom/sides -->
-          <div class="letter-slot" id="letter-slot">
-            <article class="letter" id="letter" aria-hidden="true">
-              <div class="letter-texture" aria-hidden="true"></div>
-              <div class="letter-peek-lines" aria-hidden="true"></div>
-
-              <header class="letter-head">
-                <p class="letter-date">November 18, 2026</p>
-                <p class="letter-salutation">My dearest Sachi Patel,</p>
-              </header>
-
-              <div class="letter-body">
-                <p>
-                  I hope this letter finds thee lovely in the most pleasant
-                  circumstances.
-                </p>
-                <p>
-                  This letter is an inquiry on thy plans for Monday,
-                  November 23rd. If thy schedule is available, I would like to
-                  tackle the treacherous trials of Popstroke.
-                </p>
-                <p>
-                  Following this journey I intend to feast at the esteemed
-                  Tanaka Ramen.
-                </p>
-                <p>
-                  To spend the day in the presence of one so beautiful as
-                  thyself would be my greatest joy.
-                </p>
+            <div class="peek-slot" aria-hidden="true">
+              <div class="peek-sheet" id="peek-sheet">
+                <p class="peek-date">November 28, 2026</p>
+                <p class="peek-salutation">My dearest Sachi,</p>
+                <span class="peek-line"></span>
+                <span class="peek-line peek-line--short"></span>
               </div>
+            </div>
 
-              <p class="letter-signoff">
-                Love,<br />
-                <span class="signature">Arnav Karekar</span>
-              </p>
+            <div class="env-front" aria-hidden="true">
+              <p class="env-name">Miss Sachi Patel</p>
+              <p class="env-sub">By hand &middot; with haste</p>
+              <span class="env-stamp">
+                <span class="env-stamp-label">Postage</span>
+                <span class="env-stamp-mark">AK</span>
+              </span>
+              <span class="env-postmark"></span>
+            </div>
 
-              <div class="invitation" id="invitation">
-                <p class="invitation-ask">
-                  Wilt thou accompany me on this most noble adventure?
-                </p>
-                <div class="button-row" id="button-row">
-                  <button type="button" class="btn btn-yes" id="yes-btn">
-                    Yes
-                  </button>
-                  <button type="button" class="btn btn-no" id="no-btn">No</button>
-                </div>
-                <div class="cover-sticker" id="cover-sticker" aria-hidden="true">
-                  <span>Nice try.</span>
-                </div>
-              </div>
-            </article>
+            <div class="env-flap" id="env-flap" aria-hidden="true"></div>
+
+            <span class="wax-half wax-half--l" id="wax-l" aria-hidden="true"></span>
+            <span class="wax-half wax-half--r" id="wax-r" aria-hidden="true"></span>
+
+            <button
+              type="button"
+              class="seal"
+              id="seal"
+              aria-label="Drag the wax seal down, or press, to open the letter"
+            >
+              <span class="seal-mark" aria-hidden="true">AK</span>
+            </button>
           </div>
-
-          <div class="env-front" aria-hidden="true">
-            <div class="env-pocket-shade"></div>
-          </div>
-
-          <div class="env-flap" aria-hidden="true">
-            <div class="env-flap-inner"></div>
-          </div>
-
-          <span class="wax-seal" aria-hidden="true">
-            <svg class="seal-crest" viewBox="0 0 64 64" aria-hidden="true">
-              <circle
-                cx="32"
-                cy="32"
-                r="28"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                opacity="0.55"
-              />
-              <path
-                d="M32 46 V28 M32 28 C32 28 22 22 20 14 C26 16 30 22 32 28 C34 22 38 16 44 14 C42 22 32 28 32 28 Z"
-                fill="currentColor"
-                opacity="0.9"
-              />
-              <path
-                d="M24 46 Q32 40 40 46"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                opacity="0.7"
-              />
-            </svg>
-          </span>
         </div>
-      </div>
 
-      <p class="tap-hint" id="tap-hint">Tap the seal to open</p>
-    </section>
+        <p class="drag-hint" id="drag-hint">
+          <svg class="drag-chevron" viewBox="0 0 22 34" aria-hidden="true" focusable="false">
+            <path d="M11 2 V24" stroke="currentColor" stroke-width="2.4" fill="none" />
+            <path
+              d="M3 17 L11 26 L19 17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="drag-hint-main">Drag the seal down</span>
+          <span class="drag-hint-sub">to break it open</span>
+        </p>
+      </section>
 
-    <section id="yes-screen" class="yes-screen" hidden aria-live="polite">
-      <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
-      <div class="yes-burst" aria-hidden="true"></div>
-      <h1 class="yes-title">YAY!</h1>
-      <div class="yes-photo-wrap">
-        <img
-          class="yes-photo"
-          src="assets/us.jpg"
-          alt="Us together"
-          width="640"
-          height="800"
-        />
-        <span class="yes-heart" aria-hidden="true">♥</span>
-      </div>
-      <p class="yes-sub">
-        Popstroke, then dinner.<br />
-        I cannot wait.
-      </p>
-      <p class="yes-note">
-        Popstroke, then dinner at Tanaka Ramen.<br />
-        November 23rd, at 4:00pm.
-      </p>
-    </section>
+      <!-- ══════════ 2 · THE LETTER ══════════ -->
+      <section class="screen screen--reading" id="screen-reading" hidden aria-labelledby="letter-salutation">
+        <div class="open-flap" aria-hidden="true">
+          <span class="open-flap-wax open-flap-wax--l"></span>
+          <span class="open-flap-wax open-flap-wax--r"></span>
+        </div>
+
+        <article class="letter" id="letter">
+          <span class="foxing foxing--a" aria-hidden="true"></span>
+          <span class="foxing foxing--b" aria-hidden="true"></span>
+
+          <p class="letter-date" id="letter-date">November 28, 2026</p>
+          <p class="letter-salutation" id="letter-salutation">My dearest Sachi,</p>
+
+          <div class="letter-body">
+            <p>I hope this letter finds thee in the most pleasant circumstances.</p>
+            <p>
+              This is an inquiry on thy plans for Wednesday, December 2nd. If thy schedule is free,
+              I would like to tackle the treacherous trials of Escape Room BCS.
+            </p>
+            <p>Following this journey I intend to feast at the esteemed Tanaka Ramen.</p>
+            <p>
+              To spend the day in the presence of one so beautiful as thyself would be my greatest
+              joy.
+            </p>
+          </div>
+
+          <p class="letter-signoff">
+            Love,<br />
+            <span class="signature">Arnav Karekar</span>
+          </p>
+
+          <div class="ask">
+            <p class="ask-question">Wilt thou accompany me on this most noble adventure?</p>
+            <div class="button-row" id="button-row">
+              <button type="button" class="btn btn--yes" id="yes-btn">
+                <span class="btn-label">Yes</span>
+                <span class="btn-seal" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="btn btn--no" id="no-btn">No</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="open-pocket" aria-hidden="true">
+          <p class="env-name env-name--small">Miss Sachi Patel</p>
+          <span class="env-stamp env-stamp--small"><span class="env-stamp-mark">AK</span></span>
+        </div>
+      </section>
+
+      <!-- ══════════ 3 · YES ══════════ -->
+      <section class="screen screen--yes" id="screen-yes" hidden aria-labelledby="yes-title">
+        <div class="petals" id="petals" aria-hidden="true"></div>
+
+        <h2 class="yes-title" id="yes-title">Yes!</h2>
+        <p class="yes-eyebrow">She said yes</p>
+
+        <figure class="polaroid">
+          <span class="polaroid-tape" aria-hidden="true"></span>
+          <img src="assets/us.jpg" alt="The two of us together" width="640" height="800" />
+          <figcaption>us</figcaption>
+        </figure>
+
+        <p class="yes-line">An escape room, then dinner.<br />I cannot wait.</p>
+
+        <div class="plan-card">
+          <p class="plan-when">Wednesday 2 December &middot; from 4:00pm</p>
+          <p class="plan-what">Escape Room BCS, then Tanaka Ramen</p>
+        </div>
+
+        <button type="button" class="press" id="to-countdown">
+          <span class="press-inner">
+            <span class="press-main">
+              <span class="press-fleuron" aria-hidden="true">&#10022;</span>
+              <span>See the countdown</span>
+              <span class="press-fleuron" aria-hidden="true">&#10022;</span>
+            </span>
+            <span class="press-sub">how long until the second</span>
+          </span>
+        </button>
+      </section>
+
+      <!-- ══════════ 4 · THE COUNTDOWN ══════════ -->
+      <section
+        class="screen screen--count"
+        id="screen-count"
+        hidden
+        aria-labelledby="count-title"
+      >
+        <h2 class="count-title" id="count-title">Until I see thee</h2>
+
+        <div class="clock-case">
+          <div class="clock" id="clock" role="timer" aria-live="polite" aria-atomic="true">
+            <div class="clock-unit">
+              <div class="flips">
+                <span class="flip" data-flip="d0">0</span><span class="flip" data-flip="d1">4</span>
+              </div>
+              <span class="clock-label">Days</span>
+            </div>
+            <span class="clock-colon" aria-hidden="true">:</span>
+            <div class="clock-unit">
+              <div class="flips">
+                <span class="flip" data-flip="h0">0</span><span class="flip" data-flip="h1">9</span>
+              </div>
+              <span class="clock-label">Hours</span>
+            </div>
+            <span class="clock-colon" aria-hidden="true">:</span>
+            <div class="clock-unit">
+              <div class="flips">
+                <span class="flip" data-flip="m0">2</span><span class="flip" data-flip="m1">6</span>
+              </div>
+              <span class="clock-label">Minutes</span>
+            </div>
+          </div>
+
+          <p class="clock-today" id="clock-today" hidden>Today.</p>
+
+          <div class="rule" aria-hidden="true">
+            <span></span><em>&#10022;</em><span></span>
+          </div>
+          <p class="clock-date">Wednesday, the second<br />of December</p>
+        </div>
+
+        <ol class="itinerary">
+          <li>
+            <span class="itin-time">4:00</span>
+            <span class="itin-body">
+              <strong>Escape Room BCS</strong>
+              <em>the treacherous trials</em>
+            </span>
+          </li>
+          <li>
+            <span class="itin-time">6:00</span>
+            <span class="itin-body">
+              <strong>Tanaka Ramen</strong>
+              <em>the esteemed feast</em>
+            </span>
+          </li>
+        </ol>
+
+        <button type="button" class="press press--wide" id="replay">
+          <span class="press-inner">
+            <span class="press-main">
+              <svg class="press-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M2 8 a6 6 0 1 1 2 4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M2 3 V8 H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <span>Read it again</span>
+            </span>
+            <span class="press-sub">the seal mends itself</span>
+          </span>
+        </button>
+      </section>
+    </main>
 
     <script src="script.js"></script>
   </body>

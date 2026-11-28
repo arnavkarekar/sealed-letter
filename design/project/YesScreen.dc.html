@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Yes screen — wireframe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; font-family: Inter, system-ui, sans-serif; }
+a { color: #4a4a46; } a:hover { color: #1f1f1d; }
+</style>
+</helmet>
+
+<div style="width: 440px; height: 780px; box-sizing: border-box; background: #ffffff; border: 1px solid #c9c7c1; display: flex; flex-direction: column">
+
+  <div style="box-sizing: border-box; padding: 10px 16px; border-bottom: 1px solid #e2e0da; display: flex; justify-content: space-between; align-items: center; background: #f6f5f2">
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5d5b55">State 3 — yes</span>
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5d5b55">440 × 780</span>
+  </div>
+
+  <div style="box-sizing: border-box; flex-grow: 1; padding: 26px 28px; display: flex; flex-direction: column; align-items: center; gap: 18px; background: #eceae4; position: relative; overflow: hidden">
+
+    <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; box-sizing: border-box; border: 1px dashed #b4b1a9; pointer-events: none"></div>
+    <span style="position: absolute; left: 10px; top: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.05em; color: #6e6c65">Confetti canvas · full bleed, behind content</span>
+
+    <div style="width: 212px; height: 62px; box-sizing: border-box; border: 2px solid #8c8981; background: #d6d3cb; display: flex; align-items: center; justify-content: center; margin-top: 18px; flex-shrink: 0">
+      <span style="font-size: 38px; letter-spacing: 0.06em; color: #2b2a26">YAY!</span>
+    </div>
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.05em; color: #6e6c65; margin-top: -12px">Display face · pops in with a burst behind it</span>
+
+    <div style="position: relative; width: 218px; height: 272px; box-sizing: border-box; border: 2px solid #8c8981; background: #dcd9d2; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+      <svg width="218" height="272" viewBox="0 0 218 272" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+        <line x1="0" y1="0" x2="218" y2="272" stroke="#b9b6ae" stroke-width="1.5"></line>
+        <line x1="218" y1="0" x2="0" y2="272" stroke="#b9b6ae" stroke-width="1.5"></line>
+      </svg>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.06em; color: #4b4945; background: #dcd9d2; padding: 4px 6px; position: relative">PHOTO · us.jpg</span>
+      <div style="position: absolute; right: -14px; bottom: -14px; width: 40px; height: 40px; box-sizing: border-box; border: 2px solid #6f6d66; border-radius: 50%; background: #c6c3bb; display: flex; align-items: center; justify-content: center">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; color: #3a3935">&#9829;</span>
+      </div>
+    </div>
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.05em; color: #6e6c65; margin-top: -8px">Polaroid tilt · heart badge beats</span>
+
+    <div style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 7px; margin-top: 4px">
+      <div style="width: 216px; height: 15px; background: #cfccc4"></div>
+      <div style="width: 148px; height: 15px; background: #cfccc4"></div>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.05em; color: #6e6c65">Script sub-line — "Popstroke, then dinner. / I cannot wait."</span>
+    </div>
+
+    <div style="width: 292px; box-sizing: border-box; border: 1px dashed #a8a59d; background: #f4f3ef; padding: 11px 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 2px">
+      <div style="width: 232px; height: 9px; background: #d9d6ce"></div>
+      <div style="width: 168px; height: 9px; background: #d9d6ce"></div>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.05em; color: #6e6c65">Details block — venue, date, 4:00pm</span>
+    </div>
+
+  </div>
+
+  <div style="box-sizing: border-box; padding: 10px 16px; border-top: 1px solid #e2e0da; background: #f6f5f2">
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.04em; color: #5d5b55">Replaces the envelope scene entirely · scrolls on short screens</span>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":440,"height":780}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

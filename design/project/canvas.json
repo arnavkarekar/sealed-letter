@@ -1,0 +1,105 @@
+{
+  "v": 3,
+  "attachments": {},
+  "createdOnFiles": { "at": "2026-11-28T00:00:00Z", "v": 1 },
+  "title": "Letter Invitation Wireframe",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "designSystems": [],
+  "boards": {
+    "Main.dc.html": { "h": 780, "title": "1 · Sealed envelope", "w": 440, "x": 0, "y": 0 },
+    "LetterOpen.dc.html": { "h": 780, "title": "2 · Letter open", "w": 440, "x": 520, "y": 0 },
+    "YesScreen.dc.html": { "h": 780, "title": "3 · Yes screen", "w": 440, "x": 1040, "y": 0 },
+    "DirWritingDesk.dc.html": { "h": 900, "title": "A · The Writing Desk", "w": 440, "x": 0, "y": 1120 },
+    "DirPlaybill.dc.html": { "h": 900, "title": "B · The Penny Playbill", "w": 440, "x": 520, "y": 1120 },
+    "DirScrapbook.dc.html": { "h": 900, "title": "C · The Pressed-Flower Album", "w": 440, "x": 1040, "y": 1120 },
+    "FeatureMenu.dc.html": { "h": 1660, "title": "Twenty features · pick by number", "w": 1480, "x": 0, "y": 2400 },
+    "N1Sealed.dc.html": { "h": 900, "title": "Final · 1 Drag to open", "w": 440, "x": 0, "y": 4400 },
+    "N2Letter.dc.html": { "h": 900, "title": "Final · 2 The letter", "w": 440, "x": 520, "y": 4400 },
+    "N3Yes.dc.html": { "h": 900, "title": "Final · 3 Petals", "w": 440, "x": 1040, "y": 4400 },
+    "N4Countdown.dc.html": { "h": 900, "title": "Final · 4 The countdown", "w": 440, "x": 1560, "y": 4400 }
+  },
+  "order": [
+    "Main.dc.html",
+    "LetterOpen.dc.html",
+    "YesScreen.dc.html",
+    "DirWritingDesk.dc.html",
+    "DirPlaybill.dc.html",
+    "DirScrapbook.dc.html",
+    "FeatureMenu.dc.html",
+    "N1Sealed.dc.html",
+    "N2Letter.dc.html",
+    "N3Yes.dc.html",
+    "N4Countdown.dc.html"
+  ],
+  "noteOrder": ["t1", "n1", "n2", "t2", "n3", "t3", "n4", "t4", "n5"],
+  "notes": {
+    "t1": {
+      "kind": "title1",
+      "maxW": 1480,
+      "text": "A Letter For You — wireframe",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "n1": {
+      "fill": "gray",
+      "text": "Flow: tap the wax seal → flap opens and the letter slides up out of the pocket → Yes/No row appears. No dodges the cursor for a few tries, then is covered by a \"Nice try.\" sticker. Yes swaps to the full-screen celebration.",
+      "w": 320,
+      "x": 1577,
+      "y": 94
+    },
+    "n2": {
+      "fill": "gray",
+      "text": "Type in the real build: Pinyon Script (hint + signature), IM Fell English (letter body), Special Elite (typewriter labels). Paper cream #f6efdc, ink #2a2218, dark vignette behind.",
+      "w": 320,
+      "x": 1577,
+      "y": 261
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 1480,
+      "text": "Three directions — pick one",
+      "w": 240,
+      "x": 0,
+      "y": 880
+    },
+    "n3": {
+      "fill": "gray",
+      "text": "All three keep the page's own colours (paper #f6efdc, ink #2a2218, sealing-wax #7c2d2d) and the taste-skill motion budget: one entrance on load, one moment worth remembering, a hover layer on every control, and nothing that moves because the page scrolled. Display face still open — font options come after you pick a direction.",
+      "w": 320,
+      "x": 1577,
+      "y": 1120
+    },
+    "t3": {
+      "kind": "title1",
+      "maxW": 1480,
+      "text": "Twenty features — tell me the numbers",
+      "w": 240,
+      "x": 0,
+      "y": 2150
+    },
+    "n4": {
+      "fill": "gray",
+      "text": "Searched with the design-inspiration MCP, Mobbin first: its Timer & Clock, Trip Itinerary, Gallery, Bookmarks & Collections and Achievements patterns are where 01–06 come from. 07–17 are interaction work off Awwwards and Dribbble; 18–20 are antique-ephemera references (Victorian typography on Behance, herbarium and retro-UI boards on Pinterest). Nothing here needs an image file — it is all CSS and SVG.",
+      "w": 320,
+      "x": 1577,
+      "y": 2400
+    },
+    "t4": {
+      "kind": "title1",
+      "maxW": 2000,
+      "text": "Final wireframe — phone first",
+      "w": 240,
+      "x": 0,
+      "y": 4150
+    },
+    "n5": {
+      "fill": "gray",
+      "text": "FINAL. Sent by phone, so there is no hover anywhere — every control answers the press instead. Features: 01 countdown page (with a replay button), 10 drag to open (a tab, not a ribbon), 13 petals, 14 dip-pen cursor on desktop only. No behaves as flinch + shrinker + understudy + feeder, all on tap, with a 44px floor so it stays hittable. Letter dated 28 November 2026; the date itself is Wednesday 2 December, 4:00pm — Escape Room BCS, then Tanaka Ramen. Display face still unpicked: drawn with Pinyon Script, IM Fell English, Special Elite.",
+      "w": 320,
+      "x": 2097,
+      "y": 4400
+    }
+  }
+}
