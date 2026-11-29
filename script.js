@@ -335,7 +335,7 @@
      A side effect, never a gate: if the network fails the
      celebration still happens exactly the same.          */
 
-  const NOTIFY = "https://formspree.io/f/meagwrwr";
+  const NOTIFY = "https://formspree.io/f/mjywdqbr";
 
   // The same link the countdown screen's button points at, read off
   // that button so the date lives in exactly one place.
