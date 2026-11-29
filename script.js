@@ -9,7 +9,7 @@
   // ── the one date everything reads from ────────────────
   // Offset spelled out, so a phone in another timezone still
   // shows the right hour.
-  const TARGET = new Date("2026-12-02T16:00:00-06:00");
+  const TARGET = new Date("2026-12-05T16:00:00-06:00");
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -339,7 +339,7 @@
 
   // The same link the countdown screen's button points at, read off
   // that button so the date lives in exactly one place.
-  // 4:00pm–8:00pm, Wednesday 2 December 2026, US Central (UTC-6).
+  // 4:00pm–8:00pm, Saturday 5 December 2026, US Central (UTC-6).
   const CALENDAR = $("to-calendar") ? $("to-calendar").href : "";
 
   let told = false;
@@ -353,10 +353,10 @@
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         keepalive: true,
         body: JSON.stringify({
-          _subject: "She said yes — Wednesday 2 December, 4:00",
+          _subject: "She said yes — Saturday 5 December, 4:00",
           Answer: "Yes",
           "She got there by": how,
-          When: "Wednesday 2 December 2026, 4:00pm",
+          When: "Saturday 5 December 2026, 4:00pm",
           Plan: "Escape Room BCS at 4:00, then Tanaka Ramen at 6:00",
           "Add it to your calendar": CALENDAR,
           "Replied at": new Date().toString(),
@@ -445,7 +445,7 @@
       lastMinute = m;
       clock.setAttribute(
         "aria-label",
-        `${d} days, ${h} hours and ${m} minutes until Wednesday the second of December`
+        `${d} days, ${h} hours and ${m} minutes until Saturday the fifth of December`
       );
     }
   }
