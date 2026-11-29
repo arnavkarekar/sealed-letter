@@ -266,6 +266,7 @@
       // it finally agrees
       noBtn.classList.add("is-giving-in");
       noBtn.disabled = true;
+      tellMe("wearing the No button down");
       window.setTimeout(toYes, 520);
       return;
     }
@@ -318,6 +319,45 @@
     }, 14000);
   }
 
+  /* ── telling me she said yes ──────────────────────────
+     A side effect, never a gate: if the network fails the
+     celebration still happens exactly the same.          */
+
+  const NOTIFY = "https://formspree.io/f/meagwrwr";
+
+  // 4:00pm–8:00pm, Wednesday 2 December 2026, US Central
+  // (UTC-6 in December), written in UTC the way Google wants it.
+  const CALENDAR = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
+    "Escape Room BCS, then Tanaka Ramen"
+  )}&dates=20261202T220000Z/20261203T020000Z&details=${encodeURIComponent(
+    "The escape room at 4:00, then dinner at Tanaka Ramen at 6:00."
+  )}&location=${encodeURIComponent("Escape Room BCS")}`;
+
+  let told = false;
+
+  function tellMe(how) {
+    if (told) return; // once a visit, and never again after a replay
+    told = true;
+    try {
+      fetch(NOTIFY, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        keepalive: true,
+        body: JSON.stringify({
+          _subject: "She said yes — Wednesday 2 December, 4:00",
+          Answer: "Yes",
+          "She got there by": how,
+          When: "Wednesday 2 December 2026, 4:00pm",
+          Plan: "Escape Room BCS at 4:00, then Tanaka Ramen at 6:00",
+          "Add it to your calendar": CALENDAR,
+          "Replied at": new Date().toString(),
+        }),
+      }).catch(() => {});
+    } catch (err) {
+      /* never let this break the page */
+    }
+  }
+
   function toYes() {
     show("yes");
     sowPetals();
@@ -325,6 +365,7 @@
 
   yesBtn.addEventListener("click", (ev) => {
     ev.preventDefault();
+    tellMe("pressing Yes");
     toYes();
   });
 
