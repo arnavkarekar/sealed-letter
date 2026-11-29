@@ -342,6 +342,9 @@
   // 4:00pm–8:00pm, Wednesday 2 December 2026, US Central (UTC-6).
   const CALENDAR = $("to-calendar") ? $("to-calendar").href : "";
 
+  // the countdown screen carries the same link
+  if ($("to-calendar-2") && CALENDAR) $("to-calendar-2").href = CALENDAR;
+
   let told = false;
 
   function tellMe(how) {
@@ -403,6 +406,8 @@
     return String(Math.max(0, n)).padStart(2, "0");
   }
 
+  let lastMinute = -1;
+
   function tick() {
     const clock = $("clock");
     const today = $("clock-today");
@@ -417,14 +422,16 @@
     clock.hidden = false;
     today.hidden = true;
 
-    const mins = Math.floor(left / 60000);
-    const d = Math.floor(mins / 1440);
-    const h = Math.floor((mins % 1440) / 60);
-    const m = mins % 60;
+    const secs = Math.floor(left / 1000);
+    const d = Math.floor(secs / 86400);
+    const h = Math.floor((secs % 86400) / 3600);
+    const m = Math.floor((secs % 3600) / 60);
+    const s = secs % 60;
 
     const dd = pad(d);
     const hh = pad(h);
     const mm = pad(m);
+    const ss = pad(s);
 
     setDigit("d0", dd[0]);
     setDigit("d1", dd[1]);
@@ -432,11 +439,18 @@
     setDigit("h1", hh[1]);
     setDigit("m0", mm[0]);
     setDigit("m1", mm[1]);
+    setDigit("s0", ss[0]);
+    setDigit("s1", ss[1]);
 
-    clock.setAttribute(
-      "aria-label",
-      `${d} days, ${h} hours and ${m} minutes until Wednesday the second of December`
-    );
+    // The label would be unbearable read out every second, so it
+    // only changes with the minute and is never announced live.
+    if (m !== lastMinute) {
+      lastMinute = m;
+      clock.setAttribute(
+        "aria-label",
+        `${d} days, ${h} hours and ${m} minutes until Wednesday the second of December`
+      );
+    }
   }
 
   tick();

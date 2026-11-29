@@ -215,26 +215,30 @@
         <h2 class="count-title" id="count-title">Until I see thee</h2>
 
         <div class="clock-case">
-          <div class="clock" id="clock" role="timer" aria-live="polite" aria-atomic="true">
+          <div class="clock" id="clock" role="timer" aria-live="off">
             <div class="clock-unit">
               <div class="flips">
                 <span class="flip" data-flip="d0">0</span><span class="flip" data-flip="d1">4</span>
               </div>
               <span class="clock-label">Days</span>
             </div>
-            <span class="clock-colon" aria-hidden="true">:</span>
             <div class="clock-unit">
               <div class="flips">
                 <span class="flip" data-flip="h0">0</span><span class="flip" data-flip="h1">9</span>
               </div>
               <span class="clock-label">Hours</span>
             </div>
-            <span class="clock-colon" aria-hidden="true">:</span>
             <div class="clock-unit">
               <div class="flips">
                 <span class="flip" data-flip="m0">2</span><span class="flip" data-flip="m1">6</span>
               </div>
               <span class="clock-label">Minutes</span>
+            </div>
+            <div class="clock-unit">
+              <div class="flips">
+                <span class="flip" data-flip="s0">0</span><span class="flip" data-flip="s1">0</span>
+              </div>
+              <span class="clock-label">Seconds</span>
             </div>
           </div>
 
@@ -263,7 +267,34 @@
           </li>
         </ol>
 
-        <button type="button" class="press press--wide" id="replay">
+        <a class="press press--wide" id="to-calendar-2" href="#" target="_blank" rel="noopener">
+          <span class="press-inner">
+            <span class="press-main">
+              <svg class="press-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+                <rect
+                  x="1.6"
+                  y="3.2"
+                  width="14.8"
+                  height="13.2"
+                  rx="1.6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <path d="M1.6 7.4 H16.4" stroke="currentColor" stroke-width="1.6" />
+                <path
+                  d="M5.6 1.6 V4.4 M12.4 1.6 V4.4"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span>Add to calendar</span>
+            </span>
+          </span>
+        </a>
+
+        <button type="button" class="press press--wide press--quiet" id="replay">
           <span class="press-inner">
             <span class="press-main">
               <svg class="press-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
