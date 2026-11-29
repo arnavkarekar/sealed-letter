@@ -325,13 +325,10 @@
 
   const NOTIFY = "https://formspree.io/f/meagwrwr";
 
-  // 4:00pm–8:00pm, Wednesday 2 December 2026, US Central
-  // (UTC-6 in December), written in UTC the way Google wants it.
-  const CALENDAR = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
-    "Escape Room BCS, then Tanaka Ramen"
-  )}&dates=20261202T220000Z/20261203T020000Z&details=${encodeURIComponent(
-    "The escape room at 4:00, then dinner at Tanaka Ramen at 6:00."
-  )}&location=${encodeURIComponent("Escape Room BCS")}`;
+  // The same link the Yes screen's button points at, read off
+  // that button so the date lives in exactly one place.
+  // 4:00pm–8:00pm, Wednesday 2 December 2026, US Central (UTC-6).
+  const CALENDAR = $("to-calendar") ? $("to-calendar").href : "";
 
   let told = false;
 
