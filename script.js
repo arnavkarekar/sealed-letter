@@ -38,8 +38,9 @@
   let state = "sealed";
   let refusals = 0;
 
-  const NO_WORDS = ["Probably not", "Ask me later", "Well…", "Oh fine, yes"];
-  const LAST = NO_WORDS.length; // the tap that gives in
+  // Four ways of not quite saying no. The tap after the last
+  // one gives up and the button leaves altogether.
+  const NO_WORDS = ["Probably not", "Ask me later", "Well…", "Must I?"];
 
   /* ── today's date on the letter ─────────────────────────
      Rendered from the device clock so it is right whenever
@@ -254,26 +255,37 @@
     noBtn.style.top = `${bandTop + Math.random() * 6}px`;
   }
 
+  function vanishNo() {
+    noBtn.disabled = true;
+    noBtn.classList.add("is-gone");
+    noBtn.setAttribute("aria-hidden", "true");
+
+    // once it has gone, let Yes take the middle of the row back
+    window.setTimeout(
+      () => {
+        noBtn.hidden = true;
+        buttonRow.classList.remove("is-chasing");
+        buttonRow.style.minHeight = "";
+      },
+      reduced.matches ? 0 : 420
+    );
+  }
+
   function refuse(ev) {
     ev.preventDefault();
     ev.stopPropagation();
     refusals += 1;
 
-    // understudy: the word gives way
-    noBtn.textContent = NO_WORDS[Math.min(refusals, LAST) - 1];
-
-    if (refusals >= LAST) {
-      // it finally agrees
-      noBtn.classList.add("is-giving-in");
-      noBtn.disabled = true;
-      tellMe("wearing the No button down");
-      window.setTimeout(toYes, 520);
+    // out of excuses: it gives up and leaves
+    if (refusals > NO_WORDS.length) {
+      vanishNo();
       return;
     }
 
+    noBtn.textContent = NO_WORDS[refusals - 1]; // understudy
     flinch(); // flinch
-    noBtn.dataset.shrink = String(refusals); // shrinker
-    yesBtn.dataset.fed = String(refusals); // feeder
+    noBtn.dataset.shrink = String(Math.min(refusals, 3)); // shrinker
+    yesBtn.dataset.fed = String(Math.min(refusals, 3)); // feeder
   }
 
   noBtn.addEventListener("click", refuse);
@@ -362,7 +374,11 @@
 
   yesBtn.addEventListener("click", (ev) => {
     ev.preventDefault();
-    tellMe("pressing Yes");
+    tellMe(
+      refusals === 0
+        ? "pressing Yes straight away"
+        : `pressing Yes, after ${refusals} ${refusals === 1 ? "go" : "goes"} at the No button`
+    );
     toYes();
   });
 
@@ -472,7 +488,9 @@
 
     noBtn.textContent = "No";
     noBtn.disabled = false;
-    noBtn.classList.remove("is-loose", "is-giving-in");
+    noBtn.hidden = false;
+    noBtn.removeAttribute("aria-hidden");
+    noBtn.classList.remove("is-loose", "is-gone");
     noBtn.style.left = "";
     noBtn.style.top = "";
     delete noBtn.dataset.shrink;

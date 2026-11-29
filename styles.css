@@ -760,14 +760,14 @@ body.is-dragging {
   transform: scale(0.985);
 }
 
-/* the understudy's last line: it gives in */
-.btn--no.is-giving-in {
-  color: var(--cream);
-  background: var(--wax);
-  border: 1px solid var(--wax-deep);
-  border-style: solid;
-  box-shadow: 0 3px 0 var(--wax-deep);
-  animation: give-in 480ms var(--ease-enter) both;
+/* out of excuses: it gives up and leaves */
+.btn--no.is-gone {
+  pointer-events: none;
+  animation: puff-out 400ms var(--ease) forwards;
+}
+
+.btn--no[hidden] {
+  display: none;
 }
 
 /* the flinch: pinned and thrown around the row */
@@ -1360,15 +1360,18 @@ a.press {
   }
 }
 
-@keyframes give-in {
+@keyframes puff-out {
   0% {
+    opacity: 1;
     transform: scale(1) rotate(0deg);
   }
-  45% {
-    transform: scale(1.06) rotate(-2deg);
+  35% {
+    opacity: 0.9;
+    transform: scale(1.08) rotate(-3deg);
   }
   100% {
-    transform: scale(1) rotate(0deg);
+    opacity: 0;
+    transform: scale(0.5) rotate(-12deg);
   }
 }
 
