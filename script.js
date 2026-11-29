@@ -337,13 +337,10 @@
 
   const NOTIFY = "https://formspree.io/f/meagwrwr";
 
-  // The same link the Yes screen's button points at, read off
+  // The same link the countdown screen's button points at, read off
   // that button so the date lives in exactly one place.
   // 4:00pm–8:00pm, Wednesday 2 December 2026, US Central (UTC-6).
   const CALENDAR = $("to-calendar") ? $("to-calendar").href : "";
-
-  // the countdown screen carries the same link
-  if ($("to-calendar-2") && CALENDAR) $("to-calendar-2").href = CALENDAR;
 
   let told = false;
 

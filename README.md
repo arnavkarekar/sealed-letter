@@ -15,15 +15,15 @@ Built as one page of plain HTML, CSS and JavaScript — no framework, no build s
     <td width="20%"><img src="docs/screenshots/sealed.png" alt="A sealed kraft envelope on a dark desk, addressed by hand, with a red wax seal and a cancelled stamp" /></td>
     <td width="20%"><img src="docs/screenshots/letter.png" alt="The letter risen out of the envelope, flap swung back above it and the pocket in front of its foot" /></td>
     <td width="20%"><img src="docs/screenshots/no.png" alt="The No button shrunk and relabelled Well, while the Yes button has grown and taken a wax seal" /></td>
-    <td width="20%"><img src="docs/screenshots/yes.png" alt="The celebration screen: falling petals, a taped polaroid, the plan, and an Add to calendar button" /></td>
-    <td width="20%"><img src="docs/screenshots/countdown.png" alt="A brass-framed countdown showing days, hours and minutes, above the plan for the day" /></td>
+    <td width="20%"><img src="docs/screenshots/yes.png" alt="The celebration screen: falling petals, a taped polaroid and the plan for the day" /></td>
+    <td width="20%"><img src="docs/screenshots/countdown.png" alt="A brass-framed clock of four dials counting days, hours, minutes and seconds, above the plan and an Add to calendar button" /></td>
   </tr>
   <tr>
     <td align="center"><sub><b>1 · Sealed</b><br />drag the seal down</sub></td>
     <td align="center"><sub><b>2 · The letter</b><br />lines bleed in like wet ink</sub></td>
     <td align="center"><sub><b>3 · Refusing</b><br />the No button gives way</sub></td>
-    <td align="center"><sub><b>4 · Yes</b><br />petals, and add to calendar</sub></td>
-    <td align="center"><sub><b>5 · The countdown</b><br />live, to the minute</sub></td>
+    <td align="center"><sub><b>4 · Yes</b><br />petals, and the plan</sub></td>
+    <td align="center"><sub><b>5 · The countdown</b><br />live, to the second</sub></td>
   </tr>
 </table>
 
@@ -52,12 +52,12 @@ It shrinks to a floor of 44px, so it never becomes impossible to hit, and it is 
 of excuses and goes.
 
 **Saying yes.** Pressed petals and small hearts tumble, settle and come to rest — they do not loop.
-The photograph is taped in like a polaroid, and a button drops the whole evening into Google
-Calendar, prefilled.
+The photograph is taped in like a polaroid, with the plan beneath it.
 
-**The countdown.** Brass flip-cards counting down to the evening itself, each turning on its own
-tick. Afterwards it reads *Today.* and the plan stays listed. "Read it again" mends the seal and
-runs the whole thing from the start.
+**The countdown.** A brass clock of four dials — days, hours, minutes and seconds — each card
+turning on its own tick, every second. Afterwards it reads *Today.* and the plan stays listed. A
+button drops the whole evening into Google Calendar, prefilled, and "Read it again" mends the seal
+and runs the whole thing from the start.
 
 ---
 
